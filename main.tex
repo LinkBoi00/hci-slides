@@ -39,13 +39,11 @@
 % (0 = contents, nothing greyed out)
 \newcommand{\phaseitem}[2]{%
   \ifnum#1=0 \else\ifnum#1=#2 \else
-    \setbeamercolor{item projected}{fg=white,bg=gray!50}\color{gray!70}\fi\fi
+    \color{gray!70}\fi\fi
   \item \phasename{#2}}
 \newcommand{\phaselist}[1]{%
-  \setbeamertemplate{enumerate item}[circle]%
-  \setbeamerfont{item projected}{size=\normalsize}%
-  \setbeamercolor{item projected}{use=section in head/foot,fg=white,bg=section in head/foot.bg}%
-  \Large
+  \setbeamertemplate{enumerate item}[default]%
+  \large
   \begin{enumerate}
     \setlength{\itemsep}{14pt}\setlength{\labelsep}{12pt}
     {\phaseitem{#1}{1}\par}{\phaseitem{#1}{2}\par}{\phaseitem{#1}{3}\par}{\phaseitem{#1}{4}\par}
