@@ -1,0 +1,238 @@
+% Phase 3: Prototyping
+\section{Φάση 3: Πρωτοτυποποίηση}
+
+\begin{frame}{Οι πέντε απαιτήσεις μας και οι κανόνες του Nielsen}
+  \vspace{4pt}
+  \begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Απαίτηση} & \textbf{Στο πρωτότυπο} & \textbf{Nielsen} \\
+    \midrule
+    Ευέλικτη αναζήτηση     & Δέχεται «μητροο» και «βιβλιάριο»             & \#2, \#5, \#7 \\
+    Κατανοητά αποτελέσματα & Μία πρόταση κάτω από κάθε υπηρεσία           & \#6 \\
+    Επεξήγηση όρων         & Κουμπί (?) δίπλα στον όρο                    & \#2, \#8 \\
+    Σχετικότητα            & Πιο σχετικά πρώτα, φίλτρα στις μεγάλες λίστες & \#8 \\
+    Προτεινόμενη υπηρεσία  & «Προτεινόμενο», «Παλαιότερο», «Έχει λήξει»   & \#4, \#10 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \note{Στη Φάση 2 διαλέξαμε τον σχεδιασμό Α, δηλαδή καλύτερη αναζήτηση και πλοήγηση.
+    Πριν γράψουμε κώδικα καταγράψαμε πέντε απαιτήσεις. Παράδειγμα για την πρώτη: Γράφεις
+    «βιβλιάριο» και παίρνεις και τον φάκελο υγείας.}
+\end{frame}
+
+\begin{frame}{Το πρωτότυπο ψάχνει στις 2.277 υπηρεσίες του επίσημου gov.gr}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{5pt}
+        \item Γλώσσα: TypeScript με React
+        \item Κατάταξη αποτελεσμάτων: Orama με BM25 \mbox{(Best Matching 25)}
+        \item Δική μας λογική για ορθογραφικά λάθη, συνώνυμα και παλιές ονομασίες
+      \end{itemize}
+
+      \medskip
+      Το πρώτο αντίγραφο του επίσημου gov.gr έγινε με τη βοήθεια του Figma Make (LLM) και
+      πάνω σε αυτό κάναμε τις αλλαγές μας.
+
+      \bigskip
+      {\footnotesize Link: \href{https://upbeat-fiber-46721450.figma.site}{\color{blue}https://upbeat-fiber-46721450.figma.site}}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \adjincludegraphics[width=\linewidth,trim={{.0194\width} {.911\height} {.661\width} {.038\height}},clip,frame]{proto-home.png}\\[6pt]
+      \adjincludegraphics[width=\linewidth,trim={{.013\width} {.502\height} {.174\width} {.1733\height}},clip,frame]{proto-home.png}
+    \end{column}
+  \end{columns}
+  \note{Θέλαμε να μπορεί ο χρήστης να γράψει ό,τι θέλει, γι' αυτό βάλαμε όλες τις υπηρεσίες
+    στην αναζήτηση. Το LLM έκανε κυρίως επαναλαμβανόμενη δουλειά, όπως το αρχικό CSS. Τον
+    σχεδιασμό και τη λογική τα κάναμε εμείς. Στο λογότυπο γράψαμε UNOFFICIAL για να μην
+    περάσει κανείς το site για το επίσημο gov.gr. Αφήσαμε έξω τα κινητά, τη σύνδεση με
+    κωδικούς και το mAIgov.}
+\end{frame}
+
+\begin{frame}{Η αναζήτηση δέχεται κλίσεις, λάθη και καθημερινές λέξεις}
+  \vspace{4pt}
+  \begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Περίπτωση} & \textbf{Όρος αναζήτησης} & \textbf{Αντιστοίχιση} \\
+    \midrule
+    Κλίσεις              & ποινικό μητρώο  & ποινικού μητρώου \\
+    Ορθογραφικά λάθη     & αενργία         & ανεργία \\
+    Συνώνυμα             & βιβλιάριο       & φάκελος υγείας \\
+    Παλιές ονομασίες     & ΟΑΕΔ            & ΔΥΠΑ \\
+    Ακρωνύμια            & ΚΤΕΟ            & Κέντρα Τεχνικού Ελέγχου Οχημάτων \\
+    Διαφορετικές γραφές  & Ο.Π.Ε.Κ.Ε.Π.Ε.  & ΟΠΕΚΕΠΕ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \small
+  Πρώτα βγαίνουν όσες υπηρεσίες περιέχουν όλες τις λέξεις. Μερικά ταιριάσματα δείχνουμε
+  μόνο εάν δε βρεθεί τίποτα άλλο.
+  \note{Τις κλίσεις τις πιάνει ο ελληνικός stemmer του Orama, με δικές μας διορθώσεις: Δεν
+    κόβουμε τα ακρωνύμια και το τελικό σίγμα μετράει σαν κανονικό. Τη διόρθωση λαθών τη
+    γράψαμε εμείς, γιατί του Orama έχανε αρκετά αποτελέσματα. Το BM25 κοιτάει τίτλο και
+    περίληψη. Η κατηγορία ανεβάζει λίγο όσα ήδη ταιριάζουν. Όπως το ΟΑΕΔ με τη ΔΥΠΑ, έτσι
+    και το ΙΚΑ ψάχνει για ΕΦΚΑ. Μερικά ταιριάσματα βγαίνουν μόνο αν δεν βρεθεί τίποτα ούτε
+    με συνώνυμα.}
+\end{frame}
+
+\begin{frame}{Παράδειγμα ανοχής σε κλίσεις και λάθη: «Ποινικο μητροο»}
+  \begin{columns}[t]
+    \begin{column}{0.36\textwidth}
+      \centering
+      {\small Επίσημο gov.gr:\\ 7 αποτελέσματα (Όλα άσχετα)}\\[4pt]
+      \adjincludegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio,trim={{.345\width} {.07\height} {.05\width} {.285\height}},clip,frame]{govgr-poiniko.png}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \centering
+      {\small Πρωτότυπο gov.gr (με λάθος και χωρίς τόνους):\\ 1 αποτέλεσμα (Το σωστό)}\\[4pt]
+      \adjincludegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio,trim={0 {.45\height} {.40\width} {.20\height}},clip,frame]{image464.png}
+    \end{column}
+  \end{columns}
+  \note{Στο επίσημο gov.gr πρέπει να γράψεις «ποινικού μητρώου», στην κλίση του τίτλου. Με το
+    ορθογραφικό λάθος δεν βγάζει τίποτα. Εμείς πιάνουμε και το «λευκό ποινικό», μέσω των
+    συνωνύμων.}
+\end{frame}
+
+\begin{frame}{Σύγκριση ίδιων αναζητήσεων σε επίσημο gov.gr και πρωτότυπο}
+  \begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Αναζήτηση} & \textbf{Επίσημο gov.gr} & \textbf{Πρωτότυπο} & \textbf{Μηχανισμός} \\
+    \midrule
+    «Ο.Π.Ε.Κ.Ε.Π.Ε.»   & \textbf{0} (6 χωρίς τελείες)    & \textbf{5} αποτελέσματα            & Ενοποίηση γραφών \\
+                       &                                 & 1ο: Ενιαία αίτηση ενίσχυσης        & και συνώνυμα \\[3pt]
+    «δίπλωμα οδήγησης» & \textbf{1} αποτέλεσμα           & \textbf{24} αποτελέσματα           & Συνώνυμα \\
+                       & Προσωρινή άδεια οδήγησης        & 1ο: Ανανέωση άδειας οδήγησης       & \\[3pt]
+    «βιβλιάριο»        & \textbf{6} αποτελέσματα         & \textbf{8} αποτελέσματα            & Συνώνυμα \\
+                       & Λείπει ο φάκελος υγείας         & Μαζί και ο φάκελος υγείας          & \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \adjincludegraphics[width=0.485\textwidth,trim={{.355\width} {.515\height} {.045\width} {.288\height}},clip,frame]{proto-diploma.png}\hfill
+  \adjincludegraphics[width=0.485\textwidth,trim={{.355\width} {.515\height} {.045\width} {.288\height}},clip,frame]{proto-vivliario.png}
+  \end{center}
+  \note{Στο «Ο.Π.Ε.Κ.Ε.Π.Ε.» η ενοποίηση γραφών αγνοεί τις τελείες και ένα συνώνυμο φέρνει την
+    «Ενιαία αίτηση ενίσχυσης». Το επίσημο gov.gr ονομάζει το δίπλωμα «άδεια οδήγησης», οπότε με την καθημερινή λέξη χάνεις
+    τις υπόλοιπες υπηρεσίες. Στις εικόνες βλέπεις ότι το πρωτότυπο σου λέει ποιο συνώνυμο
+    έψαξε. Το «βιβλιάριο» το έγραψε η Σ2 στη Φάση 1, όταν έψαχνε το ιατρικό της ιστορικό, και
+    δεν βρήκε τον ΕΗΦΥ, δηλαδή τον φάκελο υγείας.}
+\end{frame}
+
+\begin{frame}{Παράδειγμα κατάταξης: Αναζήτηση με όρο «ταυτότητα»}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \centering
+      {\small Επίσημο gov.gr:\\ 51 αποτελέσματα (Αλφαβητικά)}\\[4pt]
+      \adjincludegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio,trim={{.35\width} {.225\height} {.035\width} {.285\height}},clip,frame]{govgr-taftotita.png}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      {\small Πρωτότυπο gov.gr:\\ 8 αποτελέσματα (Πρώτο το «ραντεβού»)}\\[4pt]
+      \adjincludegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio,trim={{.35\width} {.24\height} {.035\width} {.285\height}},clip,frame]{proto-taftotita.png}
+    \end{column}
+  \end{columns}
+  \vspace{20pt} % lifts the centred content a little
+  \note{Το επίσημο gov.gr βγάζει και την ταυτότητα κτιρίου, και το ραντεβού για νέα ταυτότητα δεν
+    είναι στα πρώτα. Εμείς κατατάσσουμε με BM25. Το ραντεβού βγαίνει πρώτο επειδή το έχουμε
+    και στη λίστα με τις προτεινόμενες υπηρεσίες που φτιάξαμε με το χέρι.}
+\end{frame}
+
+\begin{frame}{Παράδειγμα με μισή λέξη: Προτάσεις για το «υπεύθ»}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \centering
+      {\small Επίσημο gov.gr:\\ Λείπει εντελώς η «έκδοση δήλωσης»}\\[4pt]
+      \adjincludegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio,trim={{.036\width} {.115\height} {.518\width} {.589\height}},clip,frame]{govgr-ypefth.png}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      {\small Πρωτότυπο gov.gr:\\ Η «έκδοση δήλωσης» είναι πρώτη}\\[4pt]
+      \adjincludegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio,trim={{.045\width} {.427\height} {.511\width} {.268\height}},clip,frame]{proto-ypefth.png}
+    \end{column}
+  \end{columns}
+
+  \bigskip
+  \small
+  Στο επίσημο gov.gr η υπηρεσία «Έκδοση υπεύθυνης δήλωσης» δεν προτείνεται ούτε για τον πλήρη όρο
+  «υπεύθυνη δήλωση».
+  \note{Και το επίσημο gov.gr δίνει προτάσεις με μισή λέξη. Για το «υπεύθ» βγάζει 10 και εδώ φαίνονται
+    οι πρώτες. Σε καμία από τις 10 δεν υπάρχει η έκδοση υπεύθυνης δήλωσης. Με ολόκληρο το
+    «υπεύθυνη δήλωση» βγάζει 5 προτάσεις, πάλι χωρίς αυτήν. Εμφανίζεται αν γράψεις μόνο
+    «υπεύθυνη», ή «υπεύθυνης δήλωσης», στην κλίση του τίτλου. Στο πρωτότυπο βγαίνει πρώτη και
+    στις δύο περιπτώσεις, επειδή είναι και στη λίστα με τις προτεινόμενες.}
+\end{frame}
+
+\begin{frame}{Παραδείγματα: Επεξηγήσεις (?) και ενδείξεις παλιών υπηρεσιών}
+  \vspace{6pt}
+  \begin{columns}[c]
+    \begin{column}{0.37\textwidth}
+      \centering
+      \adjincludegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio,trim={0 {.08\height} {.41\width} {.37\height}},clip,frame]{image126.png}
+    \end{column}
+    \begin{column}{0.61\textwidth}
+      \centering
+      \adjincludegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio,frame]{image83.png}
+    \end{column}
+  \end{columns}
+
+  \medskip
+  \begin{columns}[c]
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\linewidth,frame]{image424.png}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\linewidth,frame]{image102.png}
+    \end{column}
+  \end{columns}
+
+  % Theme blocks in the footline colours, without the shadow (this frame only)
+  \setbeamertemplate{blocks}[default]
+  \setbeamercolor{block title}{parent=author in head/foot}
+  \setbeamercolor{block body}{bg=structure.fg!10}
+  \vspace{-6pt}
+  \begin{center}
+  \begin{minipage}{0.76\textwidth}
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.225\textwidth}
+      \begin{block}{\centering\scriptsize\strut\smash{Όροι με (?)}}
+        \centering\footnotesize 49
+      \end{block}
+    \end{column}
+    \begin{column}{0.225\textwidth}
+      \begin{block}{\centering\scriptsize\strut «Προτεινόμενο»}
+        \centering\footnotesize 45
+      \end{block}
+    \end{column}
+    \begin{column}{0.225\textwidth}
+      \begin{block}{\centering\scriptsize\strut «Παλαιότερο»}
+        \centering\footnotesize 16
+      \end{block}
+    \end{column}
+    \begin{column}{0.225\textwidth}
+      \begin{block}{\centering\scriptsize\strut «Έχει λήξει»}
+        \centering\footnotesize 76
+      \end{block}
+    \end{column}
+  \end{columns}
+  \end{minipage}
+  \end{center}
+  \note{Πάνω βλέπεις δύο από τους 49 όρους που εξηγούμε, την ασφαλιστική ικανότητα και τα
+    τέλη κυκλοφορίας. Κρατήσαμε τους επίσημους όρους επειδή θα τους ξαναδείς στα ΚΕΠ και
+    στους φορείς. Κάτω, ο παλιός εξωδικαστικός μηχανισμός έχει σύνδεσμο προς τον νεότερο, και
+    η βεβαίωση για COVID-19 δείχνει ότι έχει λήξει. Τις προτεινόμενες υπηρεσίες για 45
+    συνηθισμένες ανάγκες τις ορίσαμε με το χέρι. Στη Φάση 4 δοκιμάσαμε το πρωτότυπο με 10
+    χρήστες.}
+\end{frame}

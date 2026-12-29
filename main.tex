@@ -1,0 +1,43 @@
+% Compile with XeLaTeX: run "make" (PDF goes to out/), or "xelatex main.tex" twice.
+\documentclass[aspectratio=169]{beamer}
+\usetheme{CambridgeUS}
+\usecolortheme{dolphin}
+
+% Uncomment to show the speaker notes after each slide:
+% \setbeameroption{show notes}
+
+% Source Sans 3 (supports Greek), loaded from fonts/ so nobody has to install it
+\usepackage{fontspec}
+\setsansfont{SourceSans3}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-It,BoldItalicFont=*-BoldIt]
+\usepackage{polyglossia}
+\setdefaultlanguage{greek}
+\setotherlanguage{english}
+
+\usepackage{graphicx}
+\usepackage[export]{adjustbox} % crops relative to the image size
+\usepackage{booktabs}
+\graphicspath{{img/}}
+\setbeamertemplate{navigation symbols}{}
+
+\title[Μελέτη του gov.gr]{Μελέτη Ενιαίας Ψηφιακής Πύλης (gov.gr)}
+\subtitle{Αλληλεπίδραση Ανθρώπου-Υπολογιστή}
+\author[HCI 2026-27]{\small
+  Θ. Αδαμόπουλος, Ι. Δημητρίου-Μασγαλάς, Η. Δημόπουλος, Ο.-Μ. Μπαλατσούρας}
+\institute[Παν. Πατρών]{Τμήμα Μηχανικών Ηλεκτρονικών Υπολογιστών και Πληροφορικής\\
+  Πανεπιστήμιο Πατρών}
+\date{Ιανουάριος 2027}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% One file per phase. A phase whose file doesn't exist yet is skipped.
+\InputIfFileExists{phase1.tex}{}{}
+\InputIfFileExists{phase2.tex}{}{}
+\InputIfFileExists{phase3.tex}{}{}
+\InputIfFileExists{phase4.tex}{}{}
+
+\end{document}
