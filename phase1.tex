@@ -1,0 +1,209 @@
+% Phase 1: Analysis of existing functionality
+\section{Φάση 1: Ανάλυση της υπάρχουσας λειτουργίας}
+
+% 1. The website analyzed and the scope of the study.
+\begin{frame}{Επίσημο gov.gr}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \vspace{0.15cm}
+      \begin{block}{Στόχος και εύρος}
+        \small
+        Η λειτουργία που επιλέξαμε να αναλύσουμε είναι η εύρεση μιας δημόσιας υπηρεσίας από την αρχική σελίδα μέχρι την έναρξη της.
+      \end{block}
+      \medskip
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{5pt}
+        \item Προσπαθούμε να εντοπίσουμε προβλήματα κατά τη χρήση.
+        \item Αναλύουμε τη διεπαφή του gov.gr σε υπολογιστή, χωρίς προσωπικούς κωδικούς.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \adjincludegraphics[width=0.92\linewidth,trim={{.0342\width} {.024\height} {.0267\width} {.055\height}},clip,frame]{govgr-home-hi.png}\\[6pt]
+      {\small Στρατολογήσαμε 5 χρήστες και τους αναθέσαμε 4 εργασίες.}
+    \end{column}
+  \end{columns}
+  \note{Παρουσιάζουμε το Επίσημο gov.gr, τη λειτουργία της φάσης 1, τον σκοπό και τη στρατολόγηση. Time: 50s.}
+\end{frame}
+
+% 2. The optimal path, with a table and the two supplied photos.
+\begin{frame}{Η βέλτιστη διαδρομή έχει 3 κλικ-ενέργειες}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \adjincludegraphics[width=\linewidth,frame]{action-search-amka.png}\\[8pt]
+      \adjincludegraphics[width=\linewidth,height=2.2cm,keepaspectratio,frame]{action-service-amka.png}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      {\small
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}c p{0.78\linewidth}@{}}
+        \toprule
+        \textbf{Βήμα} & \textbf{Ενέργεια} \\
+        \midrule
+        1 & \textbf{Πληκτρολόγηση}: Γράφουμε το όνομα της υπηρεσίας στο πεδίο αναζήτησης. \\
+        2 & \textbf{Επιλογή αποτελέσματος}: Επιλέγουμε την πρόταση από τη λίστα. \\
+        3 & \textbf{Είσοδος στην υπηρεσία}: Πατάμε το αντίστοιχο κουμπί. \\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+  \medskip
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \item Ως κλικ-ενέργεια μετράμε κλικ και πληκτρολόγηση.
+    \item Επίσης μετράμε το κουμπί «Back» και το κλείσιμο παραθύρου.
+  \end{itemize}
+  \note{Περιγράφουμε τα τρία βήματα της βέλτιστης διαδρομής. Time: 70s.}
+\end{frame}
+
+% 3. Participants and experiment.
+\begin{frame}{Οι πέντε χρήστες μας και η δομή του πειράματος}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Διαμόρφωση πειράματος}
+        \small
+        Υπήρχαν 4 εργασίες.\par
+        \smallskip
+        Οι συνεδρίες έγιναν εξ αποστάσεως μέσω της εφαρμογής AnyDesk.\par
+        \smallskip
+        Κάθε χρήστης χρησιμοποίησε τον δικό του υπολογιστή και μοιράστηκε την οθόνη.\par
+        \smallskip
+        Κάθε εργασία είχε όριο 10 λεπτών.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Συμμετέχοντες}
+        \centering
+        \small
+        \renewcommand{\arraystretch}{1.15}
+        \begin{tabular}{@{}lccc@{}}
+          \toprule
+          & \textbf{Ηλικία} & \textbf{gov.gr} & \textbf{Τεχν.} \\
+          \midrule
+          Σ1 & 33 & 3 & 3 \\
+          Σ2 & 52 & 2 & 3 \\
+          Σ3 & 58 & 5 & 1 \\
+          Σ4 & 22 & 1 & 4 \\
+          Σ5 & 56 & 3 & 2 \\
+          \bottomrule
+        \end{tabular}\par
+        \smallskip
+        {\raggedright\footnotesize Κλίμακα 1-5 για το gov.gr και την τεχνολογία.\par
+        Οι συμμετέχοντες εμφανίζονται με ψευδώνυμα.\par}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \note{Περιγράφουμε τη δοκιμή και τον πίνακα των συμμετεχόντων. Time: 70s.}
+\end{frame}
+
+% 4. The two forms used during and after the tasks.
+\begin{frame}{Φόρμες που χρησιμοποιήθηκαν για συλλογή στοιχείων}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Κατά τη χρήση: πρώτη φόρμα}
+        \small
+        Καταγράψαμε τον κωδικό του συμμετέχοντα, τον χρόνο, τις ενέργειες και τα σφάλματα.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Μετά τη χρήση: δεύτερη φόρμα}
+        \small
+        Οι συμμετέχοντες βαθμολόγησαν τη δυσκολία κάθε εργασίας, εξήγησαν τι τους δυσκόλεψε και είπαν τι θα άλλαζαν στο gov.gr.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \begin{block}{Think-aloud}
+    \small
+    Οι συμμετέχοντες περιέγραφαν τις σκέψεις τους παράλληλα με την πρώτη φόρμα.
+  \end{block}
+  \note{Εξηγούμε τη διαφορά ανάμεσα στην καταγραφή κατά τη χρήση και στην ανατροφοδότηση μετά τη χρήση. Time: 50s.}
+\end{frame}
+
+% 5. The four tasks as bullets.
+\begin{frame}{Οι 4 εργασίες που δώσαμε στους χρήστες}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}
+        \setlength{\itemsep}{8pt}
+        \item Έχεις μείνει χωρίς δουλειά· βρες πώς θα δηλώσεις την ανεργία σου.
+        \item Σου ζητούν αντίγραφο ποινικού μητρώου· βρες πώς θα το βγάλεις.
+        \item Χρειάζεσαι ένα έγγραφο που αποδεικνύει ότι είσαι ασφαλισμένος· βρες το.
+        \item Θέλεις να δεις το ιατρικό σου ιστορικό· βρες πού θα το δεις.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Ονομασίες στο gov.gr}
+        \small
+        \setlength{\tabcolsep}{4pt}
+        \renewcommand{\arraystretch}{1.25}
+        \begin{tabular}{@{}c p{0.78\linewidth}@{}}
+          \toprule
+          & \textbf{Ονομασία} \\
+          \midrule
+          1 & Δήλωση ανεργίας \\
+          2 & Αντίγραφο ποινικού μητρώου \\
+          3 & Αποδεικτικό ασφάλισης /\newline Ασφαλιστική ικανότητα \\
+          4 & Ιατρικό ιστορικό / ΕΗΦΥ για πολίτες \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \small Οι εργασίες διατυπώθηκαν με καθημερινή γλώσσα.
+  \note{Διαβάζουμε τις τέσσερις εργασίες με καθημερινή γλώσσα και τις ονομασίες τους. Time: 50s.}
+\end{frame}
+
+% 6. Quantitative results.
+\begin{frame}{Αποτελέσματα εργασιών}
+  \small Συνολικά, 18 από 20 δοκιμές ολοκληρώθηκαν (90\%).
+  \medskip
+  \begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    \textbf{Εργασία} & \textbf{PASS} & \textbf{Ενέργειες*} & \textbf{Χρόνος*} \\
+    \midrule
+    1. Ανεργία  & 80\%  & 9.8 (5-21) & 8.2 (4-15) \\
+    2. Ποινικό  & 100\% & 6.4 (4-8)  & 6.8 (5-8)  \\
+    3. Ασφάλιση & 100\% & 6.6 (3-16) & 5.4 (2-8)  \\
+    4. Ιατρικό  & 80\%  & 6.6 (4-8)  & 6.8 (4-9)  \\
+    \bottomrule
+  \end{tabular*}
+  \end{center}
+  {\footnotesize * Μέσος όρος (εύρος). Ο χρόνος δίνεται σε λεπτά.}
+  \medskip
+
+  \small Παρατηρήσεις: οι εργασίες 2 και 3 ολοκληρώθηκαν από όλους τους χρήστες, ενώ η εργασία 1 είχε τον μεγαλύτερο μέσο αριθμό ενεργειών.
+  \note{Παρουσιάζουμε τα ποσοστά ολοκλήρωσης, τις ενέργειες και τον χρόνο. Time: 85s.}
+\end{frame}
+
+% 7. Six usability problems without redundant references.
+\begin{frame}{Έξι προβλήματα ευχρηστίας φάνηκαν στις δοκιμές}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{8pt}
+        \item Πάρα πολλά άσχετα αποτελέσματα κουράζουν τον χρήστη.
+        \item Η αναζήτηση δεν αναγνωρίζει τις παραλλαγές.
+        \item Η εξειδικευμένη ορολογία μπερδεύει τον χρήστη.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{8pt}
+        \item Ο mAIgov οδηγεί σε γενική σελίδα βοήθειας εκτός του gov.gr.
+        \item Ο mAIgov δεν διατηρεί το ιστορικό, έχει ασαφές όριο 5 λεπτών και δίνει απρόβλεπτες απαντήσεις.
+        \item Δεν εξηγείται ποια από τις όμοιες υπηρεσίες να επιλέξει ο χρήστης.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Αναφέρουμε τα έξι προβλήματα που καταγράψαμε στις δοκιμές. Time: 85s.}
+\end{frame}
