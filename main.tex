@@ -28,16 +28,49 @@
   Πανεπιστήμιο Πατρών}
 \date{Ιανουάριος 2027}
 
+% Phase names, used in the contents and the divider slides
+\newcommand{\phasename}[1]{\ifcase#1\or
+  Ανάλυση της υπάρχουσας λειτουργίας\or
+  Δημιουργία ιδεών\or
+  Πρωτοτυποποίηση\or
+  Αξιολόγηση τελικού πρωτοτύπου\fi}
+
+% \phaselist{n}: the four phases as a numbered list, with all but phase n greyed out
+% (0 = contents, nothing greyed out)
+\newcommand{\phaseitem}[2]{%
+  \ifnum#1=0 \else\ifnum#1=#2 \else
+    \setbeamercolor{item projected}{fg=white,bg=gray!50}\color{gray!70}\fi\fi
+  \item \phasename{#2}}
+\newcommand{\phaselist}[1]{%
+  \setbeamertemplate{enumerate item}[circle]%
+  \setbeamerfont{item projected}{size=\normalsize}%
+  \setbeamercolor{item projected}{use=section in head/foot,fg=white,bg=section in head/foot.bg}%
+  \Large
+  \begin{enumerate}
+    \setlength{\itemsep}{14pt}\setlength{\labelsep}{12pt}
+    {\phaseitem{#1}{1}\par}{\phaseitem{#1}{2}\par}{\phaseitem{#1}{3}\par}{\phaseitem{#1}{4}\par}
+  \end{enumerate}}
+
+% Divider slide, made automatically by the \section at the top of every phase file
+% (one \section per file, otherwise use \subsection)
+\AtBeginSection{\begin{frame}{\insertsection}\phaselist{\value{section}}\end{frame}}
+
+% \phase{n}: loads phaseN.tex. While it doesn't exist, only its divider slide appears.
+\newcommand{\phase}[1]{\IfFileExists{phase#1.tex}{\input{phase#1.tex}}{\section{Φάση #1: \phasename{#1}}}}
+
 \begin{document}
 
 \begin{frame}
   \titlepage
 \end{frame}
 
-% One file per phase. A phase whose file doesn't exist yet is skipped.
-\InputIfFileExists{phase1.tex}{}{}
-\InputIfFileExists{phase2.tex}{}{}
-\InputIfFileExists{phase3.tex}{}{}
-\InputIfFileExists{phase4.tex}{}{}
+\begin{frame}{Περιεχόμενα}
+  \phaselist{0}
+\end{frame}
+
+\phase{1}
+\phase{2}
+\phase{3}
+\phase{4}
 
 \end{document}
